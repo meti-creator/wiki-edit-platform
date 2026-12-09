@@ -6,7 +6,7 @@ from confluent_kafka import Producer
 
 STREAM_URL = "https://stream.wikimedia.org/v2/stream/recentchange"
 HEADERS = {
-    "User-Agent": "wiki-edit-platform/0.1 (learning project; your-email@example.com)"
+    "User-Agent": "wiki-edit-platform/0.1 (learning project; metiassefa4@gmail.com)"
 }
 BOOTSTRAP_SERVERS = "localhost:19092"
 TOPIC = "wiki.edits.raw"
