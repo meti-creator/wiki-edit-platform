@@ -3,6 +3,7 @@ import json
 from confluent_kafka import Consumer
 
 BOOTSTRAP_SERVERS = "localhost:19092"
+
 TOPIC = "wiki.edits.raw"
 GROUP_ID = "bronze-writer"
 COMMIT_EVERY = 50
@@ -49,3 +50,5 @@ if __name__ == "__main__":
         print("\nStopping...")
     finally:
         consumer.close()
+    
+

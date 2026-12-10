@@ -14,7 +14,18 @@ services:
       - "19092:19092"
     volumes:
       - redpanda_data:/var/lib/redpanda/data
+      - seaweedfs_data:/data
     mem_limit: 1536m
+  seaweedfs:
+    image: chrislusf/seaweedfs:3.80
+    container_name: seaweedfs
+    command: server -dir=/data -s3 -s3.port=8333 -master.volumeSizeLimitMB=1024
+    ports:
+      - "8333:8333"
+      - "8888:8888"
+    volumes:
+      - seaweedfs_data:/data
+    mem_limit: 512m
 
   redpanda-console:
     image: docker.redpanda.com/redpandadata/console:v2.7.2
@@ -29,3 +40,4 @@ services:
 
 volumes:
   redpanda_data:
+  seaweedfs_data:
