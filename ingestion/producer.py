@@ -4,12 +4,12 @@ import time
 import requests
 from confluent_kafka import Producer
 
+import config
+
 STREAM_URL = "https://stream.wikimedia.org/v2/stream/recentchange"
-HEADERS = {
-    "User-Agent": "wiki-edit-platform/0.1 (learning project; metiassefa4@gmail.com)"
-}
-BOOTSTRAP_SERVERS = "localhost:19092"
-TOPIC = "wiki.edits.raw"
+HEADERS = {"User-Agent": config.USER_AGENT}
+BOOTSTRAP_SERVERS = config.KAFKA_BOOTSTRAP_SERVERS
+TOPIC = config.RAW_TOPIC
 
 producer = Producer({
     "bootstrap.servers": BOOTSTRAP_SERVERS,
